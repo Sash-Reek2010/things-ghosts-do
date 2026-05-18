@@ -23,3 +23,6 @@ offset_bottom = -37.0
 text = "       Press E 
      to speak to 
       The Eye"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

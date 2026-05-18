@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://byr0bmuy58b31" path="res://Sprites/cook.png" id="2_6lt6j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ah4w7"]
-radius = 36.05551
+radius = 79.025314
 
 [node name="Cook" type="Area2D" unique_id=769225612]
 script = ExtResource("1_r3i2c")
@@ -17,8 +17,13 @@ position = Vector2(-4, 4)
 shape = SubResource("CircleShape2D_ah4w7")
 
 [node name="Label" type="Label" parent="." unique_id=1269895673]
-offset_left = -29.0
-offset_top = -56.0
-offset_right = 30.0
-offset_bottom = -33.0
-text = "Press E "
+offset_left = -68.0
+offset_top = -107.0
+offset_right = 53.0
+offset_bottom = -32.0
+text = "       Press E 
+     to speak to
+Skelly The Cook"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
