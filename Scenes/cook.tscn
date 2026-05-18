@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0sc6qc42okug"]
+
+[ext_resource type="Script" uid="uid://b0bl0o780vmyb" path="res://Scripts/cook.gd" id="1_r3i2c"]
+[ext_resource type="Texture2D" uid="uid://byr0bmuy58b31" path="res://Sprites/cook.png" id="2_6lt6j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ah4w7"]
+radius = 36.05551
+
+[node name="Cook" type="Area2D" unique_id=769225612]
+script = ExtResource("1_r3i2c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392957306]
+texture = ExtResource("2_6lt6j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1977061025]
+position = Vector2(-4, 4)
+shape = SubResource("CircleShape2D_ah4w7")
+
+[node name="Label" type="Label" parent="." unique_id=1269895673]
+offset_left = -29.0
+offset_top = -56.0
+offset_right = 30.0
+offset_bottom = -33.0
+text = "Press E "
