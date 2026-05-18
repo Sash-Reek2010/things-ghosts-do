@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bny5qffvhsg3u"]
+
+[ext_resource type="Texture2D" uid="uid://d32riv3asemc3" path="res://Sprites/eye.png" id="1_2dc3a"]
+[ext_resource type="Script" uid="uid://bh3gch07433el" path="res://Scripts/eye.gd" id="1_dxrjs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dxrjs"]
+radius = 38.013157
+
+[node name="Eye" type="Area2D" unique_id=1226714554]
+script = ExtResource("1_dxrjs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1550218193]
+texture = ExtResource("1_2dc3a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957613103]
+shape = SubResource("CircleShape2D_dxrjs")
+
+[node name="Label" type="Label" parent="." unique_id=1217357019]
+offset_left = -57.0
+offset_top = -112.0
+offset_right = 54.0
+offset_bottom = -37.0
+text = "       Press E 
+     to speak to 
+      The Eye"
