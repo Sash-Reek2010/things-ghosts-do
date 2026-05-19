@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://2eiebfhtav6b"]
+
+[ext_resource type="Script" uid="uid://qeh0rmemq5at" path="res://Scripts/canvas_layer.gd" id="1_5oaki"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=506729495]
+script = ExtResource("1_5oaki")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=46789981]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1409260084]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.020000001
+offset_left = 23.04
+offset_top = 377.0
+offset_right = 1156.0
+offset_bottom = 644.0
+
+[node name="Button" type="Button" parent="ColorRect/VBoxContainer" unique_id=1116144802]
+layout_mode = 2
+size_flags_stretch_ratio = 0.44
+text = "EXIT"
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/Button" to="." method="_on_button_pressed"]
