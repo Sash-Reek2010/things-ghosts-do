@@ -1,6 +1,7 @@
 extends Area2D
 
 var player_nearby = false
+var is_requesting = false
 
 func _ready():
 	$Label.visible=false
@@ -18,22 +19,25 @@ func _process(delta):
 		talk()
 
 func talk():
-	$HTTPRequest.request("https://zenquotes.io/api/random")
-func _on_http_request_completed(result, response_code, headers, body):
+	if is_requesting:
+		return
+	is_requesting = true
+	$HTTPRequest.request("https://uselessfacts.jsph.pl/api/v2/facts/random?language=en")
+	
+func _on_http_request_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray):
 	var json = JSON.parse_string(body.get_string_from_utf8())
-	var quote = json[0]["q"]
-	show_dialogue("I shall bestow upon you the knowledge of gods" + "\"" + quote + "\"")
+	print(body.get_string_from_utf8())
+	if json == null:
+		show_dialogue("The Eye loathes your impatience!")
+		return
+	var fact = json["text"]
+	show_dialogue("I shall bestow upon you the knowledge of gods" + "\"" + fact + "\"")
 
 func show_dialogue(text: String):
 	$Label.visible = true
 	$Label.text = text
-	await get_tree().create_timer(4.0).timeout
-	$Label.text = "Press E to talk"
-	
+	$DialogueTimer.start(4.0)
 
-func _on_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
-
-
-func _on_area_exited(area: Area2D) -> void:
-	pass # Replace with function body.
+func _on_dialogue_timer_timeout():
+	$Label.text = "Press E to talk to The Eye"
+	is_requesting = false
