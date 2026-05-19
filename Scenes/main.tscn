@@ -7501,7 +7501,7 @@ tile_set = SubResource("TileSet_344ge")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1949114077]
 process_mode = 3
-position = Vector2(2468, -2139)
+position = Vector2(1640, -106)
 script = ExtResource("1_8gbba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1809078711]
