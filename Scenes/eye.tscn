@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bh3gch07433el" path="res://Scripts/eye.gd" id="1_dxrjs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dxrjs"]
-radius = 38.013157
+radius = 69.0
 
 [node name="Eye" type="Area2D" unique_id=1226714554]
 script = ExtResource("1_dxrjs")
@@ -13,6 +13,7 @@ script = ExtResource("1_dxrjs")
 texture = ExtResource("1_2dc3a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957613103]
+position = Vector2(-2, -1)
 shape = SubResource("CircleShape2D_dxrjs")
 
 [node name="Label" type="Label" parent="." unique_id=1217357019]
@@ -24,5 +25,9 @@ text = "       Press E
      to speak to 
       The Eye"
 
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=2088002081]
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
